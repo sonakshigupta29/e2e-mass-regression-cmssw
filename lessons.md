@@ -26,15 +26,29 @@
 
 Reference result: ResNet-15 on 2 million samples, MAE 56.43 GeV, MRE 24.04%. Not directly comparable to a 20k subset.
 
+## v2 results
+| Model | Val MAE | RMSE | R² (val) | R² (test) |
+|---|---|---|---|---|
+| Baseline | 103.71 | 119.74 | -0.0001 | |
+| v1 CNN | | | | -0.0007 |
+| v1 FC | | | | 0.057 |
+| v2 ResNet (Exp 1) | 79.78 | 99.55 | 0.309 | not used yet |
+
+## What actually helped, and what I learned:
+- A small ResNet with per-channel clipping and scaling, on 14,000 samples, beat the mean baseline by about 23%. The v1 CNN and FC models never did.
+- Balanced sampling did not help. I first read the edge mass bins as underrepresented, but the target is uniform and the bins have unequal widths (65, 100, 100, 100, 50 GeV), so there was no real imbalance.
+- Predictions are compressed toward the mean (std 76 vs 120 GeV). With a weak signal this is expected behaviour, and sampling alone doesn't fix it.
+- Validation MAE jumped between epochs while training MAE fell smoothly. I suspect BatchNorm on very sparse images, not yet tested. Because of this, the best-epoch number overstates the model.
+- Lesson: check the data and the premise (is there really an imbalance?) before running more experiments, and finish an end-to-end pass (ONNX, CMSSW) before tuning.
+
+
+## Where CMSSW got stuck
+
+
+---
 ## Goals before emailing
 1. A ResNet that clearly beats the baseline (MAE, MRE, R² on validation and test).
 2. An ONNX export checked against PyTorch outputs.
 3. A real CMSSW inference attempt. If it fails, a log of the exact command and error.
 
 Two numbers matter most: the improvement over the baseline, and the train/validation gap.
-
-## v2 results (to fill in)
-| Model | MAE | RMSE | R² (val) | R² (test) |
-|---|---|---|---|---|
-| Baseline | 103.71 | 119.74 | -0.0001 | |
-| v2 ResNet | | | | |
