@@ -29,9 +29,9 @@ Reference result: ResNet-15 on 2 million samples, MAE 56.43 GeV, MRE 24.04%. Not
 ## v2 results
 | Model | Val MAE | RMSE | R² (val) | R² (test) |
 |---|---|---|---|---|
-| Baseline | 103.71 | 119.74 | -0.0001 | |
-| v1 CNN | | | | -0.0007 |
-| v1 FC | | | | 0.057 |
+| Baseline | 103.71 | 119.74 | -0.0001 |         |
+| v1 CNN   |        | 119.82 |         | -0.0007 |
+| v1 FC    |        | 116.29 |         | 0.057 |
 | v2 ResNet (Exp 1) | 79.78 | 99.55 | 0.309 | not used yet |
 
 ## What actually helped, and what I learned:
