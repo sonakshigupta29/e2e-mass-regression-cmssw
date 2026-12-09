@@ -49,8 +49,8 @@ Using `clelange/cmssw:10_6_8_patch1` on Windows 11 with Docker, `EGInference_cfg
 - `notebooks/03_onnx_export.ipynb`: ONNX export and parity check
 - `figures/`: target histogram and channel plots
 - `cmssw_logs/`: run logs, config backups and `NOTES.md`
-- `LESSONS.md`: what went wrong in v1 and what changed
-- `PAPER_NOTES.md`: notes on arXiv:2309.14254
+- `lessons.md`: what went wrong in v1 and what changed
+- `paper_notes.md`: notes on arXiv:2309.14254
  
 ## Next
 Resolve the CMSSW release question with the mentors, then run the ONNX model in CMSSW. After that: test pooling, normalization and more data to improve the model.
