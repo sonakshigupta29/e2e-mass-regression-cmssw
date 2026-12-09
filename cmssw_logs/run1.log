@@ -1,0 +1,20 @@
+(' >> Loaded', 1, 'input files from list.')
+terminate called after throwing an instance of 'edm::Exception'
+  what():  An exception of category 'FatalRootError' occurred.
+   Additional Info:
+      [a] Fatal Root Error: @SUB=TStorageFactoryFile::Write
+file ///afs/cern.ch/work/r/rchudasa/private/inference/CMSSW_12_0_2/src/ntuple.root not opened in write mode
+
+
+
+
+A fatal system signal has occurred: abort signal
+The following is the call stack containing the origin of the signal.
+
+Sat Dec  5 11:18:10 CET 2026
+
+Current Modules:
+
+Module: none (crashed)
+
+A fatal system signal has occurred: abort signal
