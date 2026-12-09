@@ -44,9 +44,14 @@ Reference result: ResNet-15 on 2 million samples, MAE 56.43 GeV, MRE 24.04%. Not
 
 ## Where CMSSW got stuck
 
+CMSSW integration could not be completed due to environment and dependency issues. The build in CMSSW_10_6_8_patch1 failed because the `PhysicsTools/ONNXRuntime` package and its interface header were unavailable. 
+A subsequent `cmsRun` attempt failed during initialization due to a Frontier conditions database connection error, and no input events were processed. 
+
+The correct CMSSW release, ONNXRuntime setup, ROOT input file and integration approach for the 4×125×125 regression model still need clarification from the mentors.
+More details on : cmssw_logs/NOTES.md
 
 ---
-## Goals before emailing
+## My Goals before emailing
 1. A ResNet that clearly beats the baseline (MAE, MRE, R² on validation and test).
 2. An ONNX export checked against PyTorch outputs.
 3. A real CMSSW inference attempt. If it fails, a log of the exact command and error.
