@@ -33,6 +33,7 @@ Reference result: ResNet-15 on 2 million samples, MAE 56.43 GeV, MRE 24.04%. Not
 | v1 CNN   |        | 119.82 |         | -0.0007 |
 | v1 FC    |        | 116.29 |         | 0.057 |
 | v2 ResNet (Exp 1) | 79.78 | 99.55 | 0.309 | not used yet |
+| v2 ResNet, balanced sampling (Exp 2) | 82.33 | 102.51 | 0.267 | not used yet |
 
 ## What actually helped, and what I learned:
 - A small ResNet with per-channel clipping and scaling, on 14,000 samples, beat the mean baseline by about 23%. The v1 CNN and FC models never did.
@@ -41,19 +42,11 @@ Reference result: ResNet-15 on 2 million samples, MAE 56.43 GeV, MRE 24.04%. Not
 - Validation MAE jumped between epochs while training MAE fell smoothly. I suspect BatchNorm on very sparse images, not yet tested. Because of this, the best-epoch number overstates the model.
 - Lesson: check the data and the premise (is there really an imbalance?) before running more experiments, and finish an end-to-end pass (ONNX, CMSSW) before tuning.
 
-
 ## Where CMSSW got stuck
+
+Details in `cmssw_logs/NOTES.md`. Summary:
 
 CMSSW integration could not be completed due to environment and dependency issues. The build in CMSSW_10_6_8_patch1 failed because the `PhysicsTools/ONNXRuntime` package and its interface header were unavailable. 
 A subsequent `cmsRun` attempt failed during initialization due to a Frontier conditions database connection error, and no input events were processed. 
 
 The correct CMSSW release, ONNXRuntime setup, ROOT input file and integration approach for the 4×125×125 regression model still need clarification from the mentors.
-More details on : cmssw_logs/NOTES.md
-
----
-## My Goals before emailing
-1. A ResNet that clearly beats the baseline (MAE, MRE, R² on validation and test).
-2. An ONNX export checked against PyTorch outputs.
-3. A real CMSSW inference attempt. If it fails, a log of the exact command and error.
-
-Two numbers matter most: the improvement over the baseline, and the train/validation gap.
