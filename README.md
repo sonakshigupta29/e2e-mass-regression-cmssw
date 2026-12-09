@@ -15,6 +15,7 @@
 - Target: mass `m`, uniform between 85 and 500 GeV, scaled by 500 for training.
 - Split (seed 42): 14,000 train / 2,000 validation / 4,000 test. **The test set has not been used.**
 - Data files live on Google Drive and are not in this repo.
+- **CMSSW inference:** Requires a separate ROOT event input; its exact file and compatibility with the regression model are yet to be confirmed.
  
 ## Preprocessing
 Per channel: clip to the 99th percentile of non-zero training pixels, then divide by it (scales 135.375, 79.36, 116.845, 12.961). Two `inf` pixels in channel 0 (float16 overflow) are clipped before casting.
@@ -41,8 +42,18 @@ A CNN and a fully connected network trained on 3,000 samples reached MAE 103.89 
 `jet_mass_resnet.onnx`: input is raw channels 0-3, float32, shape (N, 4, 125, 125). Clipping, scaling and the x500 target scaling are inside the model, and the output is mass in GeV, shape (N, 1). Exported with opset 11. Matches PyTorch to about 0.001 GeV on 64 validation samples.
  
 ## CMSSW (Task 2g): not completed
-Using `clelange/cmssw:10_6_8_patch1` on Windows 11 with Docker, `EGInference_cfg.py` needed several config changes to start. The build of `RecoE2E` then fails with `PhysicsTools/ONNXRuntime/interface/ONNXRuntime.h: No such file or directory`. Full logs and notes are in `cmssw_logs/`.
- 
+
+Environment: Windows 11, Docker, CMSSW_10_6_8_patch1.
+
+Current blockers:
+- Build fails because `PhysicsTools/ONNXRuntime/interface/ONNXRuntime.h` is missing.
+- `cmsRun` fails during initialization because a Frontier conditions database connection cannot be established.
+- The latest run loaded zero input files; no events were processed.
+- CMSSW inference and inference timing have not yet been verified.
+
+The existing EGTagger expects 1x32x32 ECAL input, whereas the jet mass regression model expects 4x125x125 input. The intended integration approach and compatible CMSSW environment need clarification from the mentors.
+
+See `cmssw_logs/NOTES.md` for the attempts and detailed errors.
 ## Repo contents
 - `notebooks/01_data_and_baseline.ipynb`: data inspection, subset, split, baseline
 - `notebooks/02_resnet.ipynb`: preprocessing, ResNet, experiments 1 and 2
